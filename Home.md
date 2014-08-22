@@ -1,5 +1,3 @@
-# SpaceGDN
-
 Welcome to SpaceGDN a central game server repository.
 
 ## What is SpaceGDN?
