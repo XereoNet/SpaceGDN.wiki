@@ -3,17 +3,6 @@ This API uses [Semantic Versioning](http://semver.org/). The current version is 
 #Version 2.0.0-dev
 Version 2 of the API does not require any authentication to use. It is limited to a maximum of 1000 requests per hour per IP. If this maximum is exceeded, the API will return error 492 (in accordance with RFC 6585) in its errors (see below).
 
-## Implementations
-
-There have been several implementations of the SpaceGDN API in various languages:
-
-#### Version 1-compatible clients:
-
- * **PHP**: [mcprohosting/spacegdn-bridge](https://github.com/MCProHosting/spacegdn-bridge)
- * **JavaScript**: [connor4312/spacegdn-bridge](https://github.com/connor4312/spacegdn-bridge)
- * **Python**: [totokaka/pySpaceGDN](https://github.com/totokaka/pySpaceGDN)
- * **Java**: [boboman13/SpaceGDN-Java](https://github.com/boboman13/SpaceGDN-Java)
-
 ## Overview
 
 Version 2 of the GDN has an arbitrary heirarchy of data, allowing for significantly greater flexiblity of data. However, there are the following guarentees:
