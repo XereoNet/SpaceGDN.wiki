@@ -8,6 +8,10 @@ SpaceGDN is an application aimed at providing a central source for otherwise dec
 
 There have been several implementations of SpaceGDN client APIs in various languages:
 
+#### Version 2 Clients:
+
+ * Be the first?
+
 #### Version 1 (deprecated) Clients:
 
  * **PHP**: [mcprohosting/spacegdn-bridge](https://github.com/MCProHosting/spacegdn-bridge)
