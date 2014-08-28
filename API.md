@@ -51,27 +51,27 @@ All response objects will return the IDs of all their parents in an array of zer
 }
 ```
 
-If `parents=true` is passed as a GET parameter to the request, it will return each parent's data as a property, with the parent *type* being the key. Passing the parent will restrict the result to the first matching record. For example, a response might look like:
+If `parents` is passed as a GET parameter to the request, it will return each parent's data as a property, with the parent *type* being the key. Passing the parent will restrict the result to at most ten matching records. For example, a response might look like:
 
 ```json
 {
-    "id": "SomeID",
-    "version": "3.1.2",
-    "game": {
-        "id": "minecraft",
-        "name": "Minecraft",
-        "created_at": "Sun, 10 Aug 2014 19:39:58 GMT",
-        "updated_at": "Sun, 10 Aug 2014 19:39:59 GMT"
-    },
-    "type": {
-        "id": "craftbukkit",
-        "description": "CraftBukkit is The Minecraft Server Mod API Implementation.",
-        "name": "CraftBukkit",
-        "site_url": "http://dl.bukkit.org/downloads/craftbukkit/",
-        "created_at": "Sun, 10 Aug 2014 19:39:58 GMT",
-        "updated_at": "Sun, 10 Aug 2014 19:39:59 GMT"
-    },
-    "created_at": "Sun, 10 Aug 2014 19:34:09 GMT"
+    "resource": "version",
+    "_id": "ebf5afcdb1d64ad8a2c424268cfe00aa",
+    "version": "1.8-pre3",
+    "parents": [
+        {
+            "name": "Minecraft",
+            "resource": "game",
+            "_id": "98eb470b2b60482e259d28648895d9e1"
+        },
+        {
+            "description": "The latest testing snapshot of Minecraft. It may be unstable!",
+            "resource": "type",
+            "name": "Snapshot",
+            "author": "Mojang",
+            "_id": "fa8cb1340e44116a9182bc8edf218011"
+        }
+    ]
 }
 ```
 
