@@ -1,6 +1,6 @@
 This API uses [Semantic Versioning](http://semver.org/). The current version is 2.0.0-dev, developing towards 2.0.0. It is *not* backwards compatible with previous versions of the API.
 
-#Version 2.0.0-dev
+# Data Endpoints
 Version 2 of the API does not require any authentication to use. It is limited to a maximum of 1000 requests per hour per IP. If this maximum is exceeded, the API will return error 492 (in accordance with RFC 6585) in its errors (see below).
 
 ## Overview
@@ -116,4 +116,32 @@ Note that, due to the Mongo constraints, there is not a way to determine the siz
   },
   "results": [ /* ... */ ]  // An array of results objects
 }
+```
+
+# Private Endpoints
+
+In order to use private endpoints, the `PRIVATE_KEY` must be defined in the config.py. Its key should be passed as a GET parameter or in the request body, when hitting a private endpoint.
+
+### `/update`
+
+Triggers the GDN to begin an update. The same as calling `python run.py load`.
+
+**Successful response:**
+
+```json
+{"status": "loading", "success": true}
+```
+
+**Failed Response:** occurs if a load is already in progress.
+
+```json
+{"error": "GDN is already busy!", "success": false}
+```
+
+### `/status`
+
+Retrieves the current GDN status. "status" may be one of: "idle", "loading". Response:
+
+```json
+{"status": "idle", "success": true}
 ```
