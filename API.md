@@ -1,6 +1,12 @@
 This API uses [Semantic Versioning](http://semver.org/). The current version is 2.0.0-dev, developing towards 2.0.0. It is *not* backwards compatible with previous versions of the API.
 
-# Data Endpoints
+# Strategies
+
+There are currently three "strategies" available on the GDN. The first, and original strategy, is `find`. The other two are `rawfind` and `aggregate`. These provide lower-level access to data, but are not (and cannot be) validated, so they are not enabled by default and shouldn't be enabled on public instances. To enable them, adjust the config [here](https://github.com/XereoNet/SpaceGDN/blob/2.1.0/config.example.py#L36).
+
+To specify your strategy, provide the strategy as a GET parameter, like `http://gdn.example.com/v2/?strategy=rawfind".
+
+# Find Strategy
 Version 2 of the API does not require any authentication to use. It is limited to a maximum of 1000 requests per hour per IP. If this maximum is exceeded, the API will return error 492 (in accordance with RFC 6585) in its errors (see below).
 
 ## Overview
@@ -117,6 +123,14 @@ Note that, due to the Mongo constraints, there is not a way to determine the siz
   "results": [ /* ... */ ]  // An array of results objects
 }
 ```
+
+# Rawfind Strategy
+
+Rawfind expects a POST request to `/v2/?strategy=rawfind`, and a "find" field given in the JSON request body. The contents of the "find" field will be sent directly to Mongo and returned. See the documentation for more information on [aggregation pipeline operators](http://docs.mongodb.org/manual/reference/operator/aggregation/).
+
+# Aggregate Strategy
+
+Aggregate expects a POST request to `/v2/?strategy=aggregate`, and a "aggregate" field given in the JSON request body. The contents of the "aggregate" field will be sent directly to Mongo and returned. See the documentation for more information on [query operators](http://docs.mongodb.org/manual/reference/operator/query/).
 
 # Private Endpoints
 
