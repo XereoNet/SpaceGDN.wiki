@@ -29,17 +29,17 @@ Returns all games, with "game" being the resource and no parents given:
     /v2/?r=game
 
 Returns all "types" of the the game "minecraft", using Minecraft as the parent ID.
-    /v2/minecraft/?r=type               
+    /v2/98eb470b2b60482e259d28648895d9e1/?r=type               
 
 Returns all versions for "craftbukkit" which is a child of "minecraft".
-    /v2/minecraft/craftbukkit/?r=version
+    /v2/98eb470b2b60482e259d28648895d9e1/3af54d5862284982f95581e6ffe5c9ee/?r=version
 
 This is the same as the above request. IDs are globally unique.
-    /v2/craftbukkit?r=version
+    /v2/3af54d5862284982f95581e6ffe5c9ee?r=version
 
 This gets *all* resource types which have Craftbukkit as a parent at
 any point. This would return a mix of versions and builds.
-    /v2/craftbukkit
+    /v2/3af54d5862284982f95581e6ffe5c9ee
 ```
 
 ##Errors
@@ -50,9 +50,9 @@ All response objects will return the IDs of all their parents in an array of zer
 
 ```json
 {
-    "id": "SomeID",
+    "id": "c7ac28951765678a63adf56db8ca3967",
     "version": "3.1.2",
-    "parents": ["minecraft", "craftbukkit"],
+    "parents": ["98eb470b2b60482e259d28648895d9e1", "3af54d5862284982f95581e6ffe5c9ee"],
     "created_at": "Sun, 10 Aug 2014 19:34:09 GMT"
 }
 ```
@@ -90,7 +90,7 @@ Query results may be sorted, by appending a parameter to the URL in the followin
 
 Multiple sortings are possible by using a `|` as delimiter between `key.direction` pairs.
 
-For example, a request like `GET /v2/minecraft?r=version&sort=version.desc|created_at.desc` returns builds, sorting primarily by version and by created\_at where versions are the same.
+For example, a request like `GET /v2/98eb470b2b60482e259d28648895d9e1?r=version&sort=version.desc|created_at.desc` returns builds, sorting primarily by version and by created\_at where versions are the same.
 
 ##Where
 It is possible to filter results using the formation `property.operator.value`. Like sorting, it may also be delimited by `|` for multiple clauses. For example:
@@ -106,7 +106,7 @@ Retrieves the "build" with build number above 2973. The parameters:
 ##Paginated Results
 In order to prevent flooding, results are paginated automatically to 100 results. Page information is always returned in the response object. Non-paginated results will simply display as having 1 page. Pages can be navigated to by passing the property `page` in the URL. For example:
 
-    GET /jar/1/build?page=10
+    GET /v2/?page=10
 
 Note that, due to the Mongo constraints, there is not a way to determine the size of a result set without examining every item in the set. Therefore, the `has_next` in the pagination is set to `true` if the number of items is equal to the total the application is set to display per page. Meaning that, in some rare cases, `has_next` might be true on the "last" page of a collection. Do not depend on the result set having more than zero elements.
 
