@@ -1,4 +1,4 @@
-This API uses [Semantic Versioning](http://semver.org/). The current version is 2.0.0-dev, developing towards 2.0.0. It is *not* backwards compatible with previous versions of the API.
+This API uses [Semantic Versioning](http://semver.org/). The current version is 2.1.1. It is *not* backwards compatible with version 1.x.x of the API.
 
 # Strategies
 
