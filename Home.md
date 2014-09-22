@@ -23,7 +23,7 @@ There have been several implementations of SpaceGDN client APIs in various langu
 
 ##### Version 2 Clients:
 
- * Be the first?
+ * **Python**: [totokaka/pySpaceGDN#v2.0.0](https://github.com/totokaka/pySpaceGDN/tree/v2.0.0)
 
 ##### Version 1 (deprecated) Clients:
 
