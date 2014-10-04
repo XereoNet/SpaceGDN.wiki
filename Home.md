@@ -23,12 +23,12 @@ There have been several implementations of SpaceGDN client APIs in various langu
 
 ##### Version 2 Clients:
 
- * **Python**: [totokaka/pySpaceGDN#v2.0.0](https://github.com/totokaka/pySpaceGDN/tree/v2.0.0)
+ * **Python**: [totokaka/pySpaceGDN](https://github.com/totokaka/pySpaceGDN/)
  * **PHP**: [mcprohosting/spacegdn-bridge#2.0](https://github.com/MCProHosting/spacegdn-bridge/tree/2.0)
 
 ##### Version 1 (deprecated) Clients:
 
  * **PHP**: [mcprohosting/spacegdn-bridge](https://github.com/MCProHosting/spacegdn-bridge)
  * **JavaScript**: [connor4312/spacegdn-bridge](https://github.com/connor4312/spacegdn-bridge)
- * **Python**: [totokaka/pySpaceGDN](https://github.com/totokaka/pySpaceGDN)
+ * **Python**: [totokaka/pySpaceGDN#v1.0](https://github.com/totokaka/pySpaceGDN/tree/v1.0)
  * **Java**: [boboman13/SpaceGDN-Java](https://github.com/boboman13/SpaceGDN-Java)
