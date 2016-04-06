@@ -8,7 +8,7 @@ SpaceGDN is an application aimed at providing a central source for otherwise dec
 
 #### Is SpaceGDN Production-Ready?
 
-Yes! It has been in use for many months now, at commercial providers such as [MCProHosting](https://mcprohosting.com/) and [Host-Blaze](http://host-blaze.net/), and in SaaS applications, namely [SpaceCP](https://spacecp.net/)! Since June, when [Sentry](http://getsentry.com/)-based tracking began, there have been zero fatal errors which occurred on any properly set-up SpaceGDN instance.
+Yes! It has been in use for many months now, at commercial providers such as [MCProHosting](https://mcprohosting.com/), and in SaaS applications, namely [SpaceCP](https://spacecp.net/)! Since June, when [Sentry](http://getsentry.com/)-based tracking began, there have been zero fatal errors which occurred on any properly set-up SpaceGDN instance.
 
 #### How do I report errors?
 
